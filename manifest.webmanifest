@@ -1,0 +1,97 @@
+{
+  "id": "./",
+  "name": "ပုပ္ပားတောင်ဥယျာဉ် — Management Portal",
+  "short_name": "Popa Park",
+  "description": "Popa Mountain Park (ပုပ္ပားတောင်ဥယျာဉ်) Integrated Management Portal, Daily Supervision Schedule & Departmental Databases.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#042f24",
+  "theme_color": "#064e3b",
+  "lang": "my",
+  "dir": "ltr",
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "01 Main Hub (AD-Database)",
+      "short_name": "Main Hub",
+      "description": "Park Warden Master Database & Central Dashboard",
+      "url": "./01_Main.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "02 Administration Section",
+      "short_name": "Admin",
+      "description": "Administration Section Database & Schedule",
+      "url": "./02_Admin.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "03 Operations & GIS",
+      "short_name": "Operations",
+      "description": "Operations Section Database & Park GIS",
+      "url": "./03_Operations.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "04 Finance Section",
+      "short_name": "Finance",
+      "description": "Finance Section Database & Monthly Returns",
+      "url": "./04_Finance.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
