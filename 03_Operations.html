@@ -751,9 +751,18 @@
           <span>ပင်မမီနူးသို့ ပြန်ရန် (Back to Portal)</span>
         </a>
         <!-- Burmese / English Language Tabs (Synced with index.html) -->
-        <div class="lang-switch" role="tablist" aria-label="Language Display Mode">
-          <button type="button" class="lang-btn is-active" role="tab" aria-selected="true" data-set-lang="my" onclick="window.setPortalLang && window.setPortalLang('my')" title="မြန်မာဘာသာဖြင့် ကြည့်ရန် (Burmese)">မြန်မာ</button>
-          <button type="button" class="lang-btn" role="tab" aria-selected="false" data-set-lang="en" onclick="window.setPortalLang && window.setPortalLang('en')" title="View in English">English</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="topBannerRefreshBtn" onclick="refreshSyncNow()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/45 hover:bg-slate-950/65 backdrop-blur-md border border-emerald-300/45 hover:border-emerald-300/80 text-white text-xs font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            title="ယခုချက်ချင်း Sync လုပ်ရန် (Refresh &amp; Sync Now)" aria-label="Refresh နှင့် ချက်ချင်း Sync လုပ်ရန်">
+            <span id="topBannerRefreshIcon" class="inline-block text-sm leading-none">🔄</span>
+            <span>Refresh</span>
+          </button>
+
+          <div class="lang-switch" role="tablist" aria-label="Language Display Mode">
+            <button type="button" class="lang-btn is-active" role="tab" aria-selected="true" data-set-lang="my" onclick="window.setPortalLang && window.setPortalLang('my')" title="မြန်မာဘာသာဖြင့် ကြည့်ရန် (Burmese)">မြန်မာ</button>
+            <button type="button" class="lang-btn" role="tab" aria-selected="false" data-set-lang="en" onclick="window.setPortalLang && window.setPortalLang('en')" title="View in English">English</button>
+          </div>
         </div>
       </div>
 
@@ -6390,6 +6399,23 @@ function doPost(e) {
             pullFromCloud(true);
           }
         }, sec * 1000);
+      }
+    }
+
+    async function refreshSyncNow() {
+      const btn = document.getElementById('topBannerRefreshBtn');
+      const icon = document.getElementById('topBannerRefreshIcon');
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('spin-icon');
+      try {
+        if (typeof manualSyncNow === 'function') {
+          await manualSyncNow();
+        } else if (typeof renderAll === 'function') {
+          renderAll();
+        }
+      } finally {
+        if (icon) icon.classList.remove('spin-icon');
+        if (btn) btn.disabled = false;
       }
     }
 
